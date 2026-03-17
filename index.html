@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Google Play Gift Cards - Win Free Redeem Codes</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #eef3fc 0%, #d9e6f5 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 10px;
+      width: 100%;
+    }
+    
+    .container {
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+      position: relative;
+    }
+    
+    /* Responsive card */
+    .card {
+      background: white;
+      border-radius: clamp(25px, 7vw, 35px) clamp(25px, 7vw, 35px) clamp(20px, 5vw, 25px) clamp(20px, 5vw, 25px);
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,30,70,0.2);
+      margin-bottom: 20px;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+    
+    /* Responsive header */
+    .header {
+      background: linear-gradient(145deg, #0b2a4a, #1d4a7c);
+      padding: clamp(15px, 5vw, 25px) clamp(15px, 5vw, 25px) clamp(25px, 6vw, 35px);
+      color: white;
+      position: relative;
+    }
+    
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: clamp(25px, 6vw, 35px);
+      background: white;
+      border-radius: clamp(25px, 6vw, 35px) clamp(25px, 6vw, 35px) 0 0;
+    }
+    
+    .logo-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: clamp(1.1rem, 4vw, 1.3rem);
+      font-weight: 600;
+      margin-bottom: clamp(10px, 4vw, 20px);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    
+    .giveaway-tag {
+      background: rgba(255,255,255,0.2);
+      padding: clamp(3px, 2vw, 5px) clamp(10px, 3vw, 15px);
+      border-radius: 30px;
+      font-size: clamp(0.8rem, 3vw, 0.9rem);
+      border: 1px solid rgba(255,255,255,0.3);
+      white-space: nowrap;
+    }
+    
+    h1 {
+      font-size: clamp(1.8rem, 8vw, 2.4rem);
+      line-height: 1.2;
+      margin-bottom: clamp(10px, 4vw, 20px);
+      word-break: break-word;
+    }
+    
+    /* Responsive winner alert */
+    .winner-alert {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(5px);
+      border-radius: 50px;
+      padding: clamp(8px, 3vw, 12px) clamp(10px, 4vw, 18px);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: clamp(4px, 2vw, 8px);
+      border: 1px solid rgba(255,255,255,0.2);
+      font-size: clamp(0.8rem, 3vw, 0.95rem);
+    }
+    
+    .winner-name {
+      background: #f9c74f;
+      color: #1a2e4a;
+      padding: clamp(2px, 1.5vw, 3px) clamp(8px, 3vw, 12px);
+      border-radius: 30px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    
+    .time-ago {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      opacity: 0.9;
+      white-space: nowrap;
+    }
+    
+    /* main content */
+    .content {
+      padding: clamp(15px, 4vw, 20px) clamp(15px, 4vw, 20px) clamp(20px, 5vw, 30px);
+    }
+    
+    /* Responsive offer cards */
+    .offer-list {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 2vw, 12px);
+      margin: clamp(10px, 3vw, 15px) 0;
+    }
+    
+    .offer-item {
+      background: #f6faff;
+      border-radius: clamp(20px, 5vw, 25px);
+      padding: clamp(10px, 3vw, 15px);
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 2.5vw, 15px);
+      border: 1px solid #dae5f5;
+      flex-wrap: wrap;
+    }
+    
+    .offer-icon {
+      font-size: clamp(1.8rem, 7vw, 2.5rem);
+      min-width: clamp(45px, 12vw, 60px);
+      text-align: center;
+    }
+    
+    .offer-info {
+      flex: 1;
+      min-width: 120px;
+    }
+    
+    .offer-title {
+      font-weight: 700;
+      font-size: clamp(1rem, 3.5vw, 1.2rem);
+      margin-bottom: 3px;
+      word-break: break-word;
+    }
+    
+    .offer-task {
+      font-size: clamp(0.7rem, 2.5vw, 0.8rem);
+      color: #42648d;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    
+    /* 🔴 Responsive blinking button */
+    .redeem-btn {
+      background: #1d4a7c;
+      color: white;
+      border: none;
+      padding: clamp(8px, 3vw, 12px) clamp(15px, 4vw, 25px);
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: clamp(0.8rem, 3vw, 0.9rem);
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 5px 15px rgba(0,60,140,0.3);
+      animation: blink 1.5s infinite;
+      transition: all 0.2s ease;
+      min-width: 90px;
+    }
+    
+    @keyframes blink {
+      0% { 
+        background: #1d4a7c;
+        box-shadow: 0 0 10px #1d4a7c;
+        transform: scale(1);
+      }
+      50% { 
+        background: #ff5722;
+        box-shadow: 0 0 20px #ff5722;
+        transform: scale(1.05);
+      }
+      100% { 
+        background: #1d4a7c;
+        box-shadow: 0 0 10px #1d4a7c;
+        transform: scale(1);
+      }
+    }
+    
+    .redeem-btn:hover {
+      animation: none;
+      background: #ff5722;
+      transform: scale(1.1);
+    }
+    
+    /* Responsive online badge */
+    .online-badge {
+      background: #e3efff;
+      border-radius: 50px;
+      padding: clamp(10px, 3vw, 15px);
+      text-align: center;
+      font-weight: 700;
+      color: #0b2a4a;
+      margin: clamp(10px, 4vw, 20px) 0;
+      border: 1px solid #a3c6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      font-size: clamp(0.8rem, 3vw, 0.95rem);
+    }
+    
+    .online-badge::before {
+      content: '●';
+      color: #2ecc71;
+      font-size: clamp(1.2rem, 5vw, 1.8rem);
+      line-height: 0;
+    }
+    
+    /* Responsive steps block */
+    .steps-block {
+      background: linear-gradient(145deg, #e9f2ff, #dbeafe);
+      border-radius: clamp(20px, 5vw, 30px);
+      padding: clamp(15px, 4vw, 25px) clamp(15px, 4vw, 20px);
+      margin: clamp(15px, 4vw, 25px) 0;
+    }
+    
+    .steps-block h2 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: clamp(1.4rem, 5vw, 1.8rem);
+      margin-bottom: clamp(10px, 4vw, 20px);
+      flex-wrap: wrap;
+      word-break: break-word;
+    }
+    
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 3vw, 15px);
+      margin-bottom: clamp(12px, 3vw, 18px);
+      font-weight: 500;
+      font-size: clamp(0.85rem, 3vw, 1rem);
+      flex-wrap: wrap;
+    }
+    
+    .step-num {
+      background: white;
+      width: clamp(28px, 8vw, 35px);
+      height: clamp(28px, 8vw, 35px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #1d4a7c;
+      box-shadow: 0 5px 12px #9bb9ff;
+      font-size: clamp(0.9rem, 3vw, 1rem);
+    }
+    
+    .legal-text {
+      display: flex;
+      flex-wrap: wrap;
+      gap: clamp(5px, 2vw, 10px);
+      margin-top: clamp(10px, 4vw, 20px);
+      font-size: clamp(0.7rem, 2.5vw, 0.8rem);
+      color: #3c5e85;
+      border-top: 1px dashed #8fb0e6;
+      padding-top: clamp(10px, 4vw, 20px);
+    }
+    
+    .legal-text span {
+      background: #b6d2ff;
+      padding: clamp(2px, 1.5vw, 3px) clamp(8px, 3vw, 12px);
+      border-radius: 50px;
+      white-space: nowrap;
+    }
+    
+    /* Responsive gift card */
+    .gift-special {
+      background: linear-gradient(135deg, #132b44, #1d3d62);
+      border-radius: clamp(20px, 5vw, 30px);
+      padding: clamp(15px, 4vw, 25px);
+      color: white;
+      margin: clamp(15px, 4vw, 25px) 0;
+    }
+    
+    .gift-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: clamp(10px, 4vw, 20px);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    
+    .gift-amount {
+      font-size: clamp(1.8rem, 8vw, 2.5rem);
+      font-weight: 800;
+    }
+    
+    .gift-label {
+      opacity: 0.8;
+      letter-spacing: 1px;
+      font-size: clamp(0.8rem, 3vw, 1rem);
+    }
+    
+    .share-progress {
+      background: #1e3f62;
+      border-radius: 50px;
+      padding: clamp(10px, 3vw, 15px) clamp(12px, 4vw, 20px);
+      display: flex;
+      justify-content: space-between;
+      margin: clamp(10px, 3vw, 15px) 0;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: clamp(0.8rem, 2.8vw, 0.9rem);
+    }
+    
+    .stars {
+      color: gold;
+      font-size: clamp(1rem, 4vw, 1.3rem);
+    }
+    
+    .stars span {
+      opacity: 0.4;
+    }
+    
+    /* Responsive popup */
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+    }
+    
+    .popup-box {
+      background: white;
+      max-width: 350px;
+      width: 90%;
+      padding: clamp(20px, 6vw, 30px) clamp(15px, 5vw, 25px);
+      border-radius: clamp(30px, 8vw, 40px);
+      text-align: center;
+      box-shadow: 0 30px 50px black;
+      animation: popupAppear 0.3s;
+      margin: 15px;
+    }
+    
+    @keyframes popupAppear {
+      from {
+        transform: scale(0.5);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+    
+    .popup-box h3 {
+      font-size: clamp(1.4rem, 6vw, 1.8rem);
+      margin-bottom: clamp(10px, 4vw, 15px);
+      color: #1d4a7c;
+      word-break: break-word;
+    }
+    
+    .popup-box p {
+      margin-bottom: clamp(15px, 5vw, 25px);
+      color: #333;
+      font-size: clamp(0.9rem, 3.5vw, 1rem);
+    }
+    
+    .popup-btn {
+      background: #1d4a7c;
+      color: white;
+      border: none;
+      padding: clamp(10px, 4vw, 14px) clamp(20px, 6vw, 30px);
+      border-radius: 60px;
+      font-weight: bold;
+      width: 100%;
+      font-size: clamp(0.9rem, 4vw, 1.1rem);
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    
+    .popup-close {
+      background: #e0e0e0;
+      color: #333;
+      border: none;
+      padding: clamp(8px, 3vw, 10px) clamp(15px, 5vw, 20px);
+      border-radius: 60px;
+      font-weight: 500;
+      width: 100%;
+      font-size: clamp(0.8rem, 3.5vw, 0.9rem);
+      cursor: pointer;
+    }
+    
+    .countdown {
+      font-size: clamp(1.5rem, 8vw, 2rem);
+      font-weight: 800;
+      color: #e67e22;
+      margin: clamp(8px, 3vw, 15px) 0;
+    }
+    
+    /* Responsive footer */
+    .footer-note {
+      text-align: center;
+      color: #3a5f85;
+      font-size: clamp(0.6rem, 2.5vw, 0.7rem);
+      padding: 10px;
+      word-break: break-word;
+    }
+    
+    /* Landscape mode optimization */
+    @media (orientation: landscape) and (max-height: 600px) {
+      .container {
+        max-width: 600px;
+      }
+      
+      .header {
+        padding: 10px 15px 20px;
+      }
+      
+      .offer-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      
+      .popup-box {
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+    }
+    
+    /* Small phones */
+    @media (max-width: 360px) {
+      .offer-item {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .offer-info {
+        text-align: center;
+      }
+      
+      .redeem-btn {
+        width: 100%;
+      }
+      
+      .winner-alert {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .time-ago {
+        margin-left: 0;
+      }
+      
+      .legal-text span {
+        width: 100%;
+        text-align: center;
+      }
+    }
+    
+    /* Tablet optimization */
+    @media (min-width: 768px) and (max-width: 1024px) {
+      .container {
+        max-width: 600px;
+      }
+      
+      body {
+        padding: 20px;
+      }
+    }
+    
+    /* High refresh rate smoothness */
+    @media (prefers-reduced-motion: reduce) {
+      .redeem-btn {
+        animation: none;
+      }
+      
+      .popup-box {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- main card -->
+  <div class="card">
+    <div class="header">
+      <div class="logo-bar">
+        🎮 Google Play
+        <span class="giveaway-tag">GIVEAWAY</span>
+      </div>
+      <h1>Win free<br>redeem codes</h1>
+      <div class="winner-alert">
+        <span class="winner-name">🏆 WINNER</span>
+        <span id="winnerEmail">rahul***@gmail.com</span> won <span id="winnerAmount">₹10,000</span>
+        <span class="time-ago">⚡ <span id="winnerTime">45m</span> ago</span>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- 🔴 REDEEM BUTTONS -->
+      <div class="offer-list">
+        <!-- offer 1 -->
+        <div class="offer-item">
+          <div class="offer-icon">💎</div>
+          <div class="offer-info">
+            <div class="offer-title">1060 Diamonds</div>
+            <div class="offer-task">⏳ Finish 3 installs</div>
+          </div>
+          <button class="redeem-btn" onclick="showPopup('monetizer1')">REDEEM</button>
+        </div>
+        <!-- offer 2 -->
+        <div class="offer-item">
+          <div class="offer-icon">💎</div>
+          <div class="offer-info">
+            <div class="offer-title">5600 Diamonds</div>
+            <div class="offer-task">⏳ Finish 3 installs</div>
+          </div>
+          <button class="redeem-btn" onclick="showPopup('monetizer2')">REDEEM</button>
+        </div>
+        <!-- offer 3 -->
+        <div class="offer-item">
+          <div class="offer-icon">🎁</div>
+          <div class="offer-info">
+            <div class="offer-title">Free Fire Bundle</div>
+            <div class="offer-task">⏳ Finish 2 installs</div>
+          </div>
+          <button class="redeem-btn" onclick="showPopup('adsterra1')">REDEEM</button>
+        </div>
+        <!-- offer 4 -->
+        <div class="offer-item">
+          <div class="offer-icon">💰</div>
+          <div class="offer-info">
+            <div class="offer-title">₹500 Google Play</div>
+            <div class="offer-task">⏳ Finish 1 install</div>
+          </div>
+          <button class="redeem-btn" onclick="showPopup('adsterra2')">REDEEM</button>
+        </div>
+      </div>
+
+      <!-- online users counter -->
+      <div class="online-badge">
+        <span id="onlineUsers">8,472</span>+ users online now
+      </div>
+
+      <!-- step by step guide -->
+      <div class="steps-block">
+        <h2>🎉 Play Store Code</h2>
+        <div class="step-item">
+          <span class="step-num">1</span> Tap "Redeem" & sign up on the app/site
+        </div>
+        <div class="step-item">
+          <span class="step-num">2</span> Use it for 20–30 seconds
+        </div>
+        <div class="step-item">
+          <span class="step-num">3</span> Return here & submit email to get code
+        </div>
+        <div class="legal-text">
+          <span>© Winners announced via email</span>
+          <span>⚠️ Complete registration</span>
+          <span>💎 Unlock instantly</span>
+        </div>
+      </div>
+
+      <!-- gift card section -->
+      <div class="gift-special">
+        <div class="gift-header">
+          <span class="gift-amount">₹1000</span>
+          <span class="gift-label">GOOGLE PLAY</span>
+        </div>
+        <div style="margin-bottom: 10px;">Gift Card</div>
+        <div class="share-progress">
+          <span>0 / 5 SHARES COMPLETED</span>
+          <span class="stars">★★★★<span>★</span></span>
+        </div>
+        <div style="font-size: 0.9rem; opacity: 0.9;">Every share will get you ₹1000 Redeem code</div>
+      </div>
+
+      <!-- second online counter -->
+      <div class="online-badge" style="margin-top: 10px;">
+        <span id="onlineUsers2">8,472</span>+ online
+      </div>
+
+      <!-- second steps block -->
+      <div class="steps-block" style="margin-top: 20px;">
+        <h2>🎉 Play Store Code</h2>
+        <div class="step-item">
+          <span class="step-num">1</span> Tap Redeem button
+        </div>
+        <div class="step-item">
+          <span class="step-num">2</span> Use app for 20 seconds
+        </div>
+        <div class="step-item">
+          <span class="step-num">3</span> Enter email to win
+        </div>
+        <div class="legal-text">
+          <span>$ Unlock redeem code instantly!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- footer note -->
+  <div class="footer-note">
+    🔥 Limited time offer • <span id="onlineUsers3">8,472</span>+ users online • real winners daily
+  </div>
+</div>
+
+<!-- POPUP MODAL -->
+<div id="redirectPopup" class="popup-overlay">
+  <div class="popup-box">
+    <h3>🎁 GENERATING CODE...</h3>
+    <p>Please wait, your redeem code is being prepared. You will be redirected to our secure partner.</p>
+    <div class="countdown" id="countdown">5</div>
+    <button class="popup-btn" id="proceedBtn" onclick="redirectNow()">Continue →</button>
+    <button class="popup-close" onclick="closePopup()">✖ Close</button>
+  </div>
+</div>
+
+<script>
+// ============================================
+// 🔴 REPLACE THESE WITH YOUR ACTUAL MONETIZER / ADSTERRA LINKS
+// ============================================
+const offerLinks = {
+  monetizer1: 'https://www.monitizer.com/offer1',    // 🔁 REPLACE THIS
+  monetizer2: 'https://www.monitizer.com/offer2',    // 🔁 REPLACE THIS
+  adsterra1: 'https://www.adsterra.com/offer1',      // 🔁 REPLACE THIS
+  adsterra2: 'https://www.adsterra.com/offer2'       // 🔁 REPLACE THIS
+};
+
+let currentRedirectUrl = '';
+let countdownInterval;
+let countdownNumber = 5;
+
+// ============================================
+// 🔴 WINNER NAMES - EK EK KARKE AAYENGE
+// ============================================
+const winners = [
+  { name: "rahul***@gmail.com", amount: "₹10,000", time: "2m" },
+  { name: "priya***@yahoo.com", amount: "₹5,000", time: "5m" },
+  { name: "amit***@gmail.com", amount: "₹15,000", time: "12m" },
+  { name: "neha***@hotmail.com", amount: "₹8,000", time: "18m" },
+  { name: "vikas***@gmail.com", amount: "₹20,000", time: "25m" },
+  { name: "pooja***@rediff.com", amount: "₹7,500", time: "32m" },
+  { name: "sachin***@gmail.com", amount: "₹12,000", time: "41m" },
+  { name: "anjali***@yahoo.com", amount: "₹9,000", time: "53m" },
+  { name: "raj***@gmail.com", amount: "₹25,000", time: "1h" },
+  { name: "kavita***@gmail.com", amount: "₹6,000", time: "1h 10m" }
+];
+
+let winnerIndex = 0;
+
+function changeWinner() {
+  const winnerEmail = document.getElementById('winnerEmail');
+  const winnerAmount = document.getElementById('winnerAmount');
+  const winnerTime = document.getElementById('winnerTime');
+  
+  if (!winnerEmail || !winnerAmount || !winnerTime) return;
+  
+  winnerIndex = (winnerIndex + 1) % winners.length;
+  
+  winnerEmail.style.opacity = '0.5';
+  winnerAmount.style.opacity = '0.5';
+  winnerTime.style.opacity = '0.5';
+  
+  setTimeout(() => {
+    winnerEmail.textContent = winners[winnerIndex].name;
+    winnerAmount.textContent = winners[winnerIndex].amount;
+    winnerTime.textContent = winners[winnerIndex].time;
+    
+    winnerEmail.style.opacity = '1';
+    winnerAmount.style.opacity = '1';
+    winnerTime.style.opacity = '1';
+  }, 200);
+}
+
+function changeOnlineUsers() {
+  const onlineElements = [
+    document.getElementById('onlineUsers'),
+    document.getElementById('onlineUsers2'),
+    document.getElementById('onlineUsers3')
+  ];
+  
+  const newCount = Math.floor(Math.random() * (9500 - 7500 + 1)) + 7500;
+  
+  onlineElements.forEach(element => {
+    if (element) {
+      element.style.opacity = '0.5';
+      setTimeout(() => {
+        element.textContent = newCount.toLocaleString();
+        element.style.opacity = '1';
+      }, 200);
+    }
+  });
+}
+
+// Start animations
+setInterval(changeWinner, 5000);
+setInterval(changeOnlineUsers, 30000);
+
+window.onload = function() {
+  changeOnlineUsers();
+};
+
+function showPopup(offerKey) {
+  if (offerLinks[offerKey]) {
+    currentRedirectUrl = offerLinks[offerKey];
+  } else {
+    currentRedirec
